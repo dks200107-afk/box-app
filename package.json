@@ -1,0 +1,14 @@
+{
+  "name": "smart-box-recommender",
+  "version": "1.0.0",
+  "description": "Smart Box Recommender Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "deploy:surge": "npx surge .",
+    "deploy:github": "npx -y gh-pages -d ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
