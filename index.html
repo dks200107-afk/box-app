@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,24 +8,37 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard 폰트 적용 -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
-  
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
   <!-- 광고 모달 -->
-  <div id="ad-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-opacity">
-    <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 shadow-2xl text-center space-y-5 transform scale-100 animate-in zoom-in-95 duration-200 border border-slate-100">
+  <div id="ad-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm transition-opacity">
+    <div
+      class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 shadow-2xl text-center space-y-5 transform scale-100 animate-in zoom-in-95 duration-200 border border-slate-100">
+      <!-- 카카오 애드핏 배너 (모달 내부) -->
+      <div class="flex justify-center mb-4 min-h-[250px] bg-slate-50 rounded-xl overflow-hidden">
+        <ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7dDnmLJtU2haxfvJ" data-ad-width="250"
+          data-ad-height="250"></ins>
+      </div>
+
       <div class="relative w-16 h-16 mx-auto">
         <div class="absolute inset-0 border-4 border-slate-100 rounded-full"></div>
         <div class="absolute inset-0 border-4 border-t-purple-600 rounded-full animate-spin"></div>
         <div class="absolute inset-0 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
       </div>
       <div>
         <h3 class="text-lg font-black text-slate-800" data-i18n="adModalTitle">광고 시청 중...</h3>
-        <p class="text-sm font-semibold text-slate-500 mt-1"><span id="ad-countdown" class="text-purple-600 font-black text-base">3</span><span data-i18n="adModalDesc">초 후 추천 상자가 공개됩니다.</span></p>
+        <p class="text-sm font-semibold text-slate-500 mt-1"><span id="ad-countdown"
+            class="text-purple-600 font-black text-base">3</span><span data-i18n="adModalDesc">초 후 추천 상자가 공개됩니다.</span>
+        </p>
       </div>
     </div>
   </div>
@@ -69,13 +83,16 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
@@ -85,6 +102,7 @@
       perspective: 1000px;
       user-select: none;
     }
+
     .cube-viewport {
       width: 100%;
       height: 280px;
@@ -95,9 +113,11 @@
       align-items: center;
       justify-content: center;
     }
+
     .cube-viewport:active {
       cursor: grabbing;
     }
+
     .cube-wrapper {
       transform-style: preserve-3d;
       transform: rotateX(-20deg) rotateY(45deg);
@@ -109,10 +129,12 @@
       justify-content: center;
       transition: transform 0.1s ease-out;
     }
+
     .cube {
       position: absolute;
       transform-style: preserve-3d;
     }
+
     .face {
       position: absolute;
       top: 50%;
@@ -128,16 +150,20 @@
 
     /* 외부 택배 상자 스타일 */
     .outer-cube .face {
-      background-color: rgba(227, 213, 202, 0.4); /* 크래프트 박스 반투명 색상 */
-      border: 2px solid rgba(162, 102, 62, 0.85); /* 진한 갈색 테두리 */
+      background-color: rgba(227, 213, 202, 0.4);
+      /* 크래프트 박스 반투명 색상 */
+      border: 2px solid rgba(162, 102, 62, 0.85);
+      /* 진한 갈색 테두리 */
       color: rgba(162, 102, 62, 0.6);
       font-size: 11px;
     }
-    
+
     /* 내부 물품 상자 스타일 */
     .inner-cube .face {
-      background-color: rgba(59, 130, 246, 0.55); /* 반투명 블루 */
-      border: 1.5px dashed rgba(29, 78, 216, 0.9); /* 파란색 점선 테두리 */
+      background-color: rgba(59, 130, 246, 0.55);
+      /* 반투명 블루 */
+      border: 1.5px dashed rgba(29, 78, 216, 0.9);
+      /* 파란색 점선 테두리 */
       color: rgba(255, 255, 255, 0.85);
       font-size: 9px;
     }
@@ -155,7 +181,9 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+<body
+  class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
 
   <!-- 헤더 바 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
@@ -163,8 +191,10 @@
       <div class="flex items-center space-x-3">
         <div class="bg-brand-600 text-white p-2.5 rounded-xl shadow-md shadow-brand-500/20">
           <!-- 택배 상자 SVG 아이콘 -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
         <div>
@@ -173,13 +203,17 @@
         </div>
       </div>
       <div class="flex items-center space-x-3 text-xs text-slate-500">
-        <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold text-slate-700 transition-all flex items-center space-x-1 shadow-xs border border-slate-200">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        <button type="button" onclick="toggleLanguage()"
+          class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold text-slate-700 transition-all flex items-center space-x-1 shadow-xs border border-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
           </svg>
           <span id="lang-toggle-text">EN</span>
         </button>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200">
+        <span
+          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200">
           v1.0.0
         </span>
       </div>
@@ -187,30 +221,37 @@
   </header>
 
   <!-- 메인 레이아웃 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
-    
+  <main
+    class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+
     <!-- 좌측: 입력 폼 영역 (lg:col-span-5) -->
     <section class="lg:col-span-5 space-y-6 flex flex-col justify-start">
-      
+
       <!-- 물품 크기 입력 카드 -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden transition-all duration-300 hover:shadow-md">
+      <div
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden transition-all duration-300 hover:shadow-md">
         <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-600"></div>
         <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2 mb-4">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
           <span data-i18n="itemInputTitle">물품 크기 입력</span>
         </h2>
-        
+
         <form id="calc-form" class="space-y-4" onsubmit="event.preventDefault();">
           <!-- 다중 물품 리스트 컨테이너 -->
           <div id="items-container" class="space-y-3 max-h-64 overflow-y-auto pr-1">
             <!-- 자바스크립트로 동적 렌더링됨 -->
           </div>
           <!-- 물품 추가 버튼 -->
-          <button type="button" onclick="addItem()" class="w-full py-2 border-2 border-dashed border-brand-200 text-brand-600 rounded-xl font-bold text-xs hover:bg-brand-50 hover:border-brand-300 transition-all flex justify-center items-center space-x-1">
+          <button type="button" onclick="addItem()"
+            class="w-full py-2 border-2 border-dashed border-brand-200 text-brand-600 rounded-xl font-bold text-xs hover:bg-brand-50 hover:border-brand-300 transition-all flex justify-center items-center space-x-1">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+              <path fill-rule="evenodd"
+                d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                clip-rule="evenodd" />
             </svg>
             <span data-i18n="addItemBtn">물품 추가하기</span>
           </button>
@@ -221,27 +262,41 @@
               <label class="text-sm font-semibold text-slate-700 flex items-center space-x-1.5">
                 <span data-i18n="bufferLabel">포장 여유 공간 (Buffer)</span>
                 <span class="inline-flex items-center text-slate-400 group relative cursor-help">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <!-- 툴팁 -->
-                  <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2 bg-slate-800 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 font-normal leading-normal shadow-lg">
-                    <span data-i18n="bufferTooltip">물품의 안전 포장(뽁뽁이, 완충재 등)과 수월한 삽입을 위해 상자 내부에 더해지는 여유 치수입니다. (각 면당 반영)</span>
+                  <span
+                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2 bg-slate-800 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 font-normal leading-normal shadow-lg">
+                    <span data-i18n="bufferTooltip">물품의 안전 포장(뽁뽁이, 완충재 등)과 수월한 삽입을 위해 상자 내부에 더해지는 여유 치수입니다. (각 면당
+                      반영)</span>
                   </span>
                 </span>
               </label>
-              <span id="buffer-val-display" class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-100">1.5 cm</span>
+              <span id="buffer-val-display"
+                class="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-100">1.5
+                cm</span>
             </div>
-            
+
             <!-- 슬라이더 & 원터치 버튼 -->
             <div class="space-y-3">
               <input type="range" id="input-buffer" min="0" max="3" step="0.5" value="1.5"
                 class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600 focus:outline-hidden">
               <div class="grid grid-cols-4 gap-1.5">
-                <button type="button" onclick="setBuffer(0)" class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all" data-i18n="noBuffer">없음 (0cm)</button>
-                <button type="button" onclick="setBuffer(1)" class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all">1.0 cm</button>
-                <button type="button" onclick="setBuffer(1.5)" class="btn-buffer py-1.5 px-1 bg-brand-50 border-brand-200 ring-2 ring-brand-500/20 text-brand-700 rounded-lg text-xs font-bold transition-all">1.5 cm</button>
-                <button type="button" onclick="setBuffer(2)" class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all">2.0 cm</button>
+                <button type="button" onclick="setBuffer(0)"
+                  class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all"
+                  data-i18n="noBuffer">없음 (0cm)</button>
+                <button type="button" onclick="setBuffer(1)"
+                  class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all">1.0
+                  cm</button>
+                <button type="button" onclick="setBuffer(1.5)"
+                  class="btn-buffer py-1.5 px-1 bg-brand-50 border-brand-200 ring-2 ring-brand-500/20 text-brand-700 rounded-lg text-xs font-bold transition-all">1.5
+                  cm</button>
+                <button type="button" onclick="setBuffer(2)"
+                  class="btn-buffer py-1.5 px-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 transition-all">2.0
+                  cm</button>
               </div>
             </div>
           </div>
@@ -249,15 +304,19 @@
       </div>
 
       <!-- 최근 입력 기록 (Local Storage 저장) -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 transition-all duration-300 hover:shadow-md">
+      <div
+        class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 transition-all duration-300 hover:shadow-md">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-slate-400" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span data-i18n="recentHistory">최근 계산 기록</span>
           </h3>
-          <button type="button" onclick="clearHistory()" class="text-xs text-slate-400 hover:text-red-500 font-medium transition-all" data-i18n="clearAll">전체 삭제</button>
+          <button type="button" onclick="clearHistory()"
+            class="text-xs text-slate-400 hover:text-red-500 font-medium transition-all" data-i18n="clearAll">전체
+            삭제</button>
         </div>
         <div id="history-container" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs text-slate-500">
           <p class="text-center py-4 text-slate-400">${t("noHistory")}</p>
@@ -267,47 +326,64 @@
       <!-- 규격 상식 팁 카드 -->
       <div class="bg-indigo-50/50 rounded-2xl border border-indigo-100 p-5 space-y-2.5 text-xs text-slate-600">
         <h4 class="font-bold text-indigo-900 flex items-center space-x-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span data-i18n="tipsTitle">유용한 택배 접수 상식</span>
         </h4>
         <ul class="list-disc pl-4 space-y-1 text-slate-500">
-          <li><span data-i18n="tip1"><strong>우체국 택배 접수 한계:</strong> 가로+세로+높이의 합이 최대 160cm 이하(한 변당 최대 100cm 이내), 중량 30kg 이하만 기본 접수 가능합니다.</span></li>
-          <li><span data-i18n="tip2"><strong>부피 낭비율:</strong> 낭비율이 60% 이상이면 과포장으로 분류되어 배송 중 파손 우려가 큽니다. 빈 공간은 신문지나 에어캡으로 꼭 메워주세요!</span></li>
+          <li><span data-i18n="tip1"><strong>우체국 택배 접수 한계:</strong> 가로+세로+높이의 합이 최대 160cm 이하(한 변당 최대 100cm 이내), 중량 30kg
+              이하만 기본 접수 가능합니다.</span></li>
+          <li><span data-i18n="tip2"><strong>부피 낭비율:</strong> 낭비율이 60% 이상이면 과포장으로 분류되어 배송 중 파손 우려가 큽니다. 빈 공간은 신문지나 에어캡으로
+              꼭 메워주세요!</span></li>
         </ul>
       </div>
 
+      <!-- 카카오 애드핏 배너 (좌측 하단) -->
+      <div class="flex justify-center mt-4">
+        <ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7dDnmLJtU2haxfvJ" data-ad-width="320"
+          data-ad-height="100"></ins>
+      </div>
     </section>
 
     <!-- 우측: 결과 리포트 & 3D 시각화 (lg:col-span-7) -->
     <section class="lg:col-span-7 space-y-6">
-      
+
       <!-- 3D 시각화 패널 -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-sm">
+      <div
+        class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-sm">
         <div class="flex items-center justify-between mb-4 z-10">
           <div>
             <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
               <span data-i18n="visualizerTitle">3D 입체 크기 비교</span>
             </h3>
-            <p class="text-xs text-slate-400 mt-0.5"><span data-i18n="visualizerDesc">상자(반투명 크래프트) 내 물품(블루) 적재 비율 시각화 (마우스 드래그 회전)</span></p>
+            <p class="text-xs text-slate-400 mt-0.5"><span data-i18n="visualizerDesc">상자(반투명 크래프트) 내 물품(블루) 적재 비율 시각화
+                (마우스 드래그 회전)</span></p>
           </div>
-          <button type="button" onclick="reset3DRotation()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-lg text-xs font-bold text-slate-600 transition-all flex items-center space-x-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15.89M9 11l3-3m0 0l3 3m-3-3v12" />
+          <button type="button" onclick="reset3DRotation()"
+            class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-lg text-xs font-bold text-slate-600 transition-all flex items-center space-x-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15.89M9 11l3-3m0 0l3 3m-3-3v12" />
             </svg>
             <span data-i18n="btnAlign">정렬</span>
           </button>
         </div>
 
         <!-- 3D 캔버스 영역 -->
-        <div class="scene-container flex items-center justify-center bg-slate-900 rounded-2xl relative overflow-hidden h-[300px] border border-slate-800 shadow-inner">
+        <div
+          class="scene-container flex items-center justify-center bg-slate-900 rounded-2xl relative overflow-hidden h-[300px] border border-slate-800 shadow-inner">
           <div class="absolute inset-0 bg-radial-gradient from-slate-800 to-slate-950 opacity-90"></div>
-          
+
           <!-- 격자 바닥 -->
           <div class="floor-grid"></div>
 
@@ -336,7 +412,8 @@
           </div>
 
           <!-- 3D 뷰 오버레이 범례 -->
-          <div class="absolute bottom-3 left-3 bg-slate-950/75 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-slate-800 flex items-center space-x-3 text-2xs text-slate-300">
+          <div
+            class="absolute bottom-3 left-3 bg-slate-950/75 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-slate-800 flex items-center space-x-3 text-2xs text-slate-300">
             <div class="flex items-center space-x-1">
               <span class="w-2.5 h-2.5 bg-amber-700/40 border border-amber-500 rounded-sm"></span>
               <span data-i18n="legendBox">상자 규격</span>
@@ -358,29 +435,38 @@
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-slate-100">
           <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-slate-500" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             <span data-i18n="boxListTitle">포장 가능한 상자 목록</span>
           </h3>
           <div class="flex items-center space-x-2">
             <!-- 동적 포장 가능 상자 개수 표시 -->
-            <span id="box-count-badge" class="text-xs font-semibold text-brand-600 bg-brand-50 border border-brand-200/60 px-2.5 py-1 rounded-full shrink-0">
+            <span id="box-count-badge"
+              class="text-xs font-semibold text-brand-600 bg-brand-50 border border-brand-200/60 px-2.5 py-1 rounded-full shrink-0">
               ${t("boxCountFormat", {fit: "-", total: "-"}) }
             </span>
             <!-- 상자 필터 탭 (빈 공간을 효율적으로 사용) -->
             <div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200/40 shrink-0">
-              <button type="button" id="tab-all" onclick="setFilterType('all')" class="px-2.5 py-1 text-2xs font-bold text-brand-700 bg-white rounded-md shadow-xs transition-all" data-i18n="filterAll">전체</button>
-              <button type="button" id="tab-post" onclick="setFilterType('post')" class="px-2.5 py-1 text-2xs font-semibold text-slate-600 hover:text-slate-900 rounded-md transition-all" data-i18n="filterPost">우체국</button>
-              <button type="button" id="tab-general" onclick="setFilterType('general')" class="px-2.5 py-1 text-2xs font-semibold text-slate-600 hover:text-slate-900 rounded-md transition-all" data-i18n="filterGeneral">일반</button>
+              <button type="button" id="tab-all" onclick="setFilterType('all')"
+                class="px-2.5 py-1 text-2xs font-bold text-brand-700 bg-white rounded-md shadow-xs transition-all"
+                data-i18n="filterAll">전체</button>
+              <button type="button" id="tab-post" onclick="setFilterType('post')"
+                class="px-2.5 py-1 text-2xs font-semibold text-slate-600 hover:text-slate-900 rounded-md transition-all"
+                data-i18n="filterPost">우체국</button>
+              <button type="button" id="tab-general" onclick="setFilterType('general')"
+                class="px-2.5 py-1 text-2xs font-semibold text-slate-600 hover:text-slate-900 rounded-md transition-all"
+                data-i18n="filterGeneral">일반</button>
             </div>
           </div>
         </div>
-        
+
         <div class="overflow-x-auto rounded-xl border border-slate-100">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+              <tr
+                class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-semibold uppercase tracking-wider">
                 <th class="py-3 px-4" data-i18n="thType">종류</th>
                 <th class="py-3 px-4" data-i18n="thName">상자 규격명</th>
                 <th class="py-3 px-4 text-center" data-i18n="thSize">규격 (가로×세로×높이)</th>
@@ -405,12 +491,16 @@
   <footer class="bg-slate-900 border-t border-slate-800 py-6 text-center text-xs text-slate-500 mt-auto">
     <div class="max-w-7xl mx-auto px-4">
       <p><span data-i18n="footerCopy">© 2026 스마트 택배상자 추천기. All rights reserved.</span></p>
-      <p class="mt-1 text-slate-600"><span data-i18n="footerDesc">이 서비스는 국내 표준 우체국 택배 상자 가이드와 일반 시중 박스 크기를 기준으로 시뮬레이션합니다.</span></p>
+      <p class="mt-1 text-slate-600"><span data-i18n="footerDesc">이 서비스는 국내 표준 우체국 택배 상자 가이드와 일반 시중 박스 크기를 기준으로
+          시뮬레이션합니다.</span></p>
     </div>
   </footer>
 
+  <!-- 카카오 애드핏 공통 자바스크립트 -->
+  <script type="text/javascript" src="//t1.daumcdn.net/kas/static/ba.min.js" async></script>
+
   <script>
-    
+
     // 다국어 사전 (i18n Dictionary)
     const i18n = {
       ko: {
@@ -648,7 +738,7 @@
       { id: 'post-4', nameKo: '우체국 4호', nameEn: 'Post No.4', width: 41, length: 31, height: 28, type: 'post', price: 1700 },
       { id: 'post-5', nameKo: '우체국 5호', nameEn: 'Post No.5', width: 48, length: 38, height: 34, type: 'post', price: 2300 },
       { id: 'post-6', nameKo: '우체국 6호(대형)', nameEn: 'Post No.6 (Large)', width: 52, length: 48, height: 40, type: 'post', price: 2400, isDiscontinued: true },
-      
+
       { id: 'gen-small-a', nameKo: '일반 소형 A', nameEn: 'General Small A', width: 20, length: 14, height: 11, type: 'general', price: null, similarKo: '식용유 2병 선물용 상자', similarEn: 'Cooking oil gift set box' },
       { id: 'gen-small-b', nameKo: '일반 소형 B', nameEn: 'General Small B', width: 25, length: 15, height: 12, type: 'general', price: null, similarKo: '참치캔 12개입 세트 상자', similarEn: 'Tuna can 12-pack box' },
       { id: 'gen-medium-a', nameKo: '일반 중형 A', nameEn: 'General Medium A', width: 30, length: 20, height: 15, type: 'general', price: null, similarKo: '새우탕 컵라면(小) 6개입 상자', similarEn: 'Cup noodle 6-pack box' },
@@ -684,7 +774,7 @@
     const bufferValDisplay = document.getElementById('buffer-val-display');
     const cubeWrapper = document.getElementById('cube-wrapper');
     const viewport = document.getElementById('viewport');
-    
+
     // 초기화
     window.addEventListener('DOMContentLoaded', () => {
       renderItemInputs();
@@ -760,7 +850,7 @@
       bufferInput.addEventListener('input', (e) => {
         buffer = parseFloat(e.target.value);
         bufferValDisplay.innerText = `${buffer.toFixed(1)} cm`;
-        
+
         // 버튼 활성화 갱신
         const buttons = document.querySelectorAll('.btn-buffer');
         buttons.forEach(btn => {
@@ -792,7 +882,7 @@
         rotateX -= deltaY * 0.5;
         // rotateX 한계 설정 (위아래 반전 방지)
         rotateX = Math.max(-85, Math.min(85, rotateX));
-        
+
         startX = e.clientX;
         startY = e.clientY;
         update3DRotation();
@@ -848,15 +938,15 @@
       buffer = val;
       bufferInput.value = val;
       bufferValDisplay.innerText = `${val.toFixed(1)} cm`;
-      
+
       const buttons = document.querySelectorAll('.btn-buffer');
       buttons.forEach(btn => {
         btn.classList.remove('bg-brand-50', 'border-brand-200', 'ring-2', 'ring-brand-500/20', 'text-brand-700', 'font-bold');
         btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-600', 'font-semibold');
-        
+
         const innerText = btn.innerText;
-        if ((val === 0 && innerText.includes('없음')) || 
-            (val > 0 && innerText.includes(`${val.toFixed(1)}`))) {
+        if ((val === 0 && innerText.includes('없음')) ||
+          (val > 0 && innerText.includes(`${val.toFixed(1)}`))) {
           btn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-600', 'font-semibold');
           btn.classList.add('bg-brand-50', 'border-brand-200', 'ring-2', 'ring-brand-500/20', 'text-brand-700', 'font-bold');
         }
@@ -867,14 +957,14 @@
     // 필터링 타입 변경
     function setFilterType(type) {
       filterType = type;
-      
+
       // 탭 스타일 변경
       const tabs = {
         all: document.getElementById('tab-all'),
         post: document.getElementById('tab-post'),
         general: document.getElementById('tab-general')
       };
-      
+
       Object.keys(tabs).forEach(k => {
         if (k === type) {
           tabs[k].className = "px-2.5 py-1 text-2xs font-bold text-brand-700 bg-white rounded-md shadow-xs transition-all";
@@ -882,7 +972,7 @@
           tabs[k].className = "px-2.5 py-1 text-2xs font-semibold text-slate-600 hover:text-slate-900 rounded-md transition-all";
         }
       });
-      
+
       calculateBestBox();
     }
 
@@ -982,7 +1072,7 @@
 
           // 공간 분할 (Guillotine Split) - 가장 큰 면을 기준으로 3개 공간 생성
           const newSpaces = [];
-          
+
           // Right Space
           if (space.w - bestRotation.w > 0) {
             newSpaces.push({
@@ -1016,11 +1106,11 @@
               h: bestRotation.h
             });
           }
-          
+
           // 간단한 분할 방식: Z(높이)를 우선으로 층을 쌓거나, X, Y를 자름
           // 위 분할 방식은 완벽하지 않지만, 브라우저 휴리스틱으로 쓸만함
           // 성능 향상과 좀 더 유연한 분할을 위해 겹치지 않는 공간 3개를 추가
-          
+
           spaces = spaces.concat(newSpaces);
           placed = true;
         }
@@ -1057,9 +1147,9 @@
 
         const boxVol = box.width * box.length * box.height;
         const totalSum = box.width + box.length + box.height;
-        
+
         // 부피가 물품 총합 + 버퍼 총합보다 작으면 시도도 안함 (빠른 필터링)
-        const canFitVolume = boxVol >= items.reduce((acc, curr) => acc + (curr.w+buffer)*(curr.l+buffer)*(curr.h+buffer), 0);
+        const canFitVolume = boxVol >= items.reduce((acc, curr) => acc + (curr.w + buffer) * (curr.l + buffer) * (curr.h + buffer), 0);
 
         let packResult = null;
         if (canFitVolume) {
@@ -1087,12 +1177,12 @@
 
       // 3. 적합 상자 중 '부피'가 가장 작은 것을 최적 박스로 설정
       matches.sort((a, b) => a.volume - b.volume);
-      
+
       let bestBox = null;
       currentPackResult = null;
       if (matches.length > 0) {
         bestBox = matches[0];
-        
+
         // 현재 activeBox가 여전히 matches에 있다면 그것을 사용, 아니면 최적 박스로 변경
         const activeMatch = matches.find(m => m.id === activeBoxId);
         if (activeBoxId && activeMatch) {
@@ -1107,7 +1197,7 @@
 
       // 4. UI 렌더링
       renderResults(bestBox, matches, nonMatches, { itemVolSum });
-      
+
       // 5. 3D 드로잉
       draw3DCubes(activeBoxId, currentPackResult);
     }
@@ -1132,7 +1222,7 @@
       // 포장 가능 상자 개수 뱃지 초기화
       const countBadge = document.getElementById('box-count-badge');
       if (countBadge) {
-        countBadge.innerText = `${t("boxCountFormat", {fit: "-", total: "-"}) }`;
+        countBadge.innerText = `${t("boxCountFormat", { fit: "-", total: "-" })}`;
       }
     }
 
@@ -1144,15 +1234,15 @@
       // 포장 가능 상자 개수 뱃지 갱신
       const countBadge = document.getElementById('box-count-badge');
       if (countBadge) {
-        countBadge.innerText = `${t("boxCountFormat", {fit: matches.length, total: matches.length + nonMatches.length}) }`;
+        countBadge.innerText = `${t("boxCountFormat", { fit: matches.length, total: matches.length + nonMatches.length })}`;
       }
-      
+
       // 1. 추천 요약 카드 렌더링
       if (bestBox) {
         const wasteRateText = bestBox.wasteRate.toFixed(1);
         let wasteColor = 'text-emerald-600 bg-emerald-50 border-emerald-100';
         let wasteText = t('wasteIdeal');
-        
+
         if (bestBox.wasteRate >= 60) {
           wasteColor = 'text-rose-600 bg-rose-50 border-rose-100';
           wasteText = t('wasteWarning');
@@ -1183,7 +1273,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      <span>${t('similarDesc', {similar: getBoxSimilar(bestBox)})}</span>
+                      <span>${t('similarDesc', { similar: getBoxSimilar(bestBox) })}</span>
                     </p>
                   ` : `
                     <button type="button" onclick="watchAdToUnlock(event)" class="mt-2.5 px-3.5 py-1.5 bg-gradient-to-r from-purple-100 to-indigo-100 hover:from-purple-200 hover:to-indigo-200 text-purple-800 text-xs font-black rounded-lg flex items-center space-x-1.5 transition-all shadow-xs border border-purple-200/60 active:scale-95">
@@ -1210,7 +1300,7 @@
                 </div>
                 <div>
                   <span class="block text-2xs font-semibold text-slate-400 uppercase">${t("itemSizePlusBuffer")}</span>
-                  <span class="text-sm font-bold text-brand-600">${t("totalItemsFormat", {count: items.length})} <span class="text-xs text-slate-400">${t("bufferSuffix", {buffer: buffer})}</span></span>
+                  <span class="text-sm font-bold text-brand-600">${t("totalItemsFormat", { count: items.length })} <span class="text-xs text-slate-400">${t("bufferSuffix", { buffer: buffer })}</span></span>
                 </div>
                 <div>
                   <span class="block text-2xs font-semibold text-slate-400 uppercase">${t("boxInnerVol")}</span>
@@ -1229,8 +1319,8 @@
                   <div class="bg-amber-400 transition-all duration-500" style="width: ${bestBox.wasteRate}%" title="남는 부피 비율"></div>
                 </div>
                 <div class="flex justify-between text-2xs text-slate-400">
-                  <span>${t("totalItemVol", {vol: (info.itemVolSum / 1000).toFixed(2)}) }</span>
-                  <span>${t("remSpace", {vol: ((bestBox.volume - info.itemVolSum) / 1000).toFixed(2)}) }</span>
+                  <span>${t("totalItemVol", { vol: (info.itemVolSum / 1000).toFixed(2) })}</span>
+                  <span>${t("remSpace", { vol: ((bestBox.volume - info.itemVolSum) / 1000).toFixed(2) })}</span>
                 </div>
               </div>
 
@@ -1265,7 +1355,7 @@
                   ${t("noBoxFoundDesc")}
                 </p>
                 <div class="text-xs text-rose-700/80 space-y-1">
-                  <p>• ${t("itemSizePlusBuffer")}: ${t("totalItemsFormat", {count: items.length})} (각 물품마다 여유공간 +${buffer}cm 반영)</p>
+                  <p>• ${t("itemSizePlusBuffer")}: ${t("totalItemsFormat", { count: items.length })} (각 물품마다 여유공간 +${buffer}cm 반영)</p>
                   <p>• ${t("noBoxFoundTip2")}</p>
                   <p>• ${t("noBoxFoundTip3")}</p>
                 </div>
@@ -1277,9 +1367,9 @@
 
       // 2. 전체 상자 테이블 렌더링
       boxListTbody.innerHTML = '';
-      
+
       const allBoxes = [...matches, ...nonMatches];
-      
+
       // 부피가 작은 순서대로 정렬하되, 포장 불가능한 상자는 뒤로 보냄
       allBoxes.sort((a, b) => {
         if (a.canFit && !b.canFit) return -1;
@@ -1299,7 +1389,7 @@
       allBoxes.forEach(box => {
         const isOptimal = bestBox && box.id === bestBox.id;
         const isActive = box.id === activeBoxId;
-        
+
         let statusBadge = '';
         let rowClass = 'hover:bg-slate-50 transition-all cursor-pointer';
 
@@ -1364,7 +1454,7 @@
     function draw3DCubes(selectedBoxId, packResult) {
       const outerCube = document.getElementById('outer-cube');
       const wrapper = document.getElementById('cube-wrapper');
-      
+
       // 기존 동적 생성된 내부 큐브들 제거
       document.querySelectorAll('.inner-cube').forEach(el => el.remove());
 
@@ -1406,7 +1496,7 @@
           <div class="face top">${index + 1}</div>
           <div class="face bottom">${index + 1}</div>
         `;
-        
+
         wrapper.appendChild(cube);
 
         // 버퍼를 제외한 실제 물품 크기 렌더링
@@ -1416,13 +1506,13 @@
         const innerL = item.ol * ratio;
         const innerH = item.oh * ratio;
 
-        updateCubeGeometry(cube, item.pw * ratio, item.ph * ratio, item.pl * ratio, `${t('boxNameInner')}${index+1}`);
+        updateCubeGeometry(cube, item.pw * ratio, item.ph * ratio, item.pl * ratio, `${t('boxNameInner')}${index + 1}`);
 
         // 위치 계산 (CSS 3D 중심점 기준 좌표 변환)
         // 박스 중심(0,0,0)을 기준으로 시작점(x,y,z) 변환
         // x: 왼쪽->오른쪽, z: 바닥->위, y: 앞->뒤 (CSS의 좌표계에 맞게 변환 필요)
         // CSS 3D에서 X축은 오른쪽, Y축은 아래쪽, Z축은 앞쪽(모니터방향)
-        
+
         // 박스의 왼쪽, 바닥, 뒤쪽 코너를 원점으로 삼았을 때, 중심축 보정
         const offsetX = (item.x + item.pw / 2 - bw / 2) * ratio;
         const offsetY = -(item.z + item.ph / 2 - bh / 2) * ratio; // Z축이 높이였으므로 CSS Y축으로 매핑 (음수 방향이 위)
@@ -1448,31 +1538,31 @@
       [faces.front, faces.back].forEach(f => {
         f.style.width = `${w}px`;
         f.style.height = `${h}px`;
-        f.style.marginLeft = `${-w/2}px`;
-        f.style.marginTop = `${-h/2}px`;
+        f.style.marginLeft = `${-w / 2}px`;
+        f.style.marginTop = `${-h / 2}px`;
       });
-      faces.front.style.transform = `rotateY(0deg) translateZ(${l/2}px)`;
-      faces.back.style.transform = `rotateY(180deg) translateZ(${l/2}px)`;
+      faces.front.style.transform = `rotateY(0deg) translateZ(${l / 2}px)`;
+      faces.back.style.transform = `rotateY(180deg) translateZ(${l / 2}px)`;
 
       // 2. left / right (세로/깊이 x 높이)
       [faces.left, faces.right].forEach(f => {
         f.style.width = `${l}px`;
         f.style.height = `${h}px`;
-        f.style.marginLeft = `${-l/2}px`;
-        f.style.marginTop = `${-h/2}px`;
+        f.style.marginLeft = `${-l / 2}px`;
+        f.style.marginTop = `${-h / 2}px`;
       });
-      faces.left.style.transform = `rotateY(-90deg) translateZ(${w/2}px)`;
-      faces.right.style.transform = `rotateY(90deg) translateZ(${w/2}px)`;
+      faces.left.style.transform = `rotateY(-90deg) translateZ(${w / 2}px)`;
+      faces.right.style.transform = `rotateY(90deg) translateZ(${w / 2}px)`;
 
       // 3. top / bottom (가로 x 세로/깊이)
       [faces.top, faces.bottom].forEach(f => {
         f.style.width = `${w}px`;
         f.style.height = `${l}px`;
-        f.style.marginLeft = `${-w/2}px`;
-        f.style.marginTop = `${-l/2}px`;
+        f.style.marginLeft = `${-w / 2}px`;
+        f.style.marginTop = `${-l / 2}px`;
       });
-      faces.top.style.transform = `rotateX(90deg) translateZ(${h/2}px)`;
-      faces.bottom.style.transform = `rotateX(-90deg) translateZ(${h/2}px)`;
+      faces.top.style.transform = `rotateX(90deg) translateZ(${h / 2}px)`;
+      faces.bottom.style.transform = `rotateX(-90deg) translateZ(${h / 2}px)`;
 
       // 텍스트 레이블 표시 (앞면에만 간단하게)
       faces.front.innerText = labelText;
@@ -1487,7 +1577,7 @@
     function saveCalculation(boxName) {
       const dateStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
       // 얕은 복사로 상태 저장
-      const savedItems = items.map(i => ({...i})); 
+      const savedItems = items.map(i => ({ ...i }));
       const record = {
         items: savedItems,
         boxName,
@@ -1497,7 +1587,7 @@
 
       let history = JSON.parse(localStorage.getItem('box_calc_history')) || [];
       history.unshift(record);
-      
+
       // 최대 6개 저장
       if (history.length > 6) {
         history.pop();
@@ -1521,7 +1611,7 @@
           class="flex items-center justify-between p-2.5 bg-slate-50 hover:bg-brand-50 hover:border-brand-200 border border-slate-100 rounded-xl cursor-pointer transition-all">
           <div class="flex items-center space-x-2">
             <span class="w-1.5 h-1.5 bg-brand-500 rounded-full"></span>
-            <span class="font-bold text-slate-800 font-mono">${t("totalItemsFormat", {count: record.items.length})}</span>
+            <span class="font-bold text-slate-800 font-mono">${t("totalItemsFormat", { count: record.items.length })}</span>
           </div>
           <div class="text-right flex items-center space-x-2">
             <span class="text-2xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">${record.boxName}</span>
@@ -1531,16 +1621,16 @@
       `).join('');
     }
 
-    
+
     function watchAdToUnlock(e) {
-      if(e) e.stopPropagation();
+      if (e) e.stopPropagation();
       const modal = document.getElementById('ad-modal');
       const countdownEl = document.getElementById('ad-countdown');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       let timeLeft = 3;
       countdownEl.innerText = timeLeft;
-      
+
       const interval = setInterval(() => {
         timeLeft--;
         countdownEl.innerText = timeLeft;
@@ -1570,4 +1660,5 @@
     }
   </script>
 </body>
+
 </html>
